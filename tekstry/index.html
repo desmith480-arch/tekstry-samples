@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekstry — Clean, simple websites for small businesses in Kenya</title>
 <meta name="description" content="Tekstry builds clean, simple one-page websites for small businesses in Kenya. Fast on phones, with WhatsApp and Call buttons, Google Maps and opening hours. Launch price KSh 5,000 one time.">
-<meta name="theme-color" content="#262626">
+<meta name="theme-color" content="#08070b">
 <link rel="icon" href="assets/tekstry-icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tekstry — Clean, simple websites for small businesses">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -35,7 +35,7 @@
       <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-gold btn-sm nav-cta" href="#contact">Talk to us</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Talk to us</a>
   </div>
 </header>
 
@@ -51,13 +51,15 @@
     <div class="hero-scrim"></div>
   </div>
 
+  <p class="side-label" aria-hidden="true"><span>Tekstry</span><i></i><span>Nairobi</span></p>
+
   <div class="hero-inner">
     <div class="hero-copy">
       <p class="eyebrow eyebrow-hero"><i class="pulse" aria-hidden="true"></i>Web design &middot; Nairobi, Kenya</p>
-      <h1>Clean, simple websites for <span class="grad">small businesses.</span></h1>
+      <h1>Clean, simple websites for <em>small businesses.</em></h1>
       <p class="hero-sub">Tekstry builds one-page websites for small businesses in Kenya. Fast on phones, easy to find, and ready in a few days.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#work">See our work
+        <a class="btn btn-primary" href="#work">See our work
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="#contact">Talk to us</a>
@@ -93,7 +95,7 @@
 <section class="section" id="what">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">What we do</p>
+      <p class="eyebrow"><span class="idx">01</span>What we do</p>
       <h2 class="h2">One page. Everything your customer needs.</h2>
       <p class="lead">Tekstry makes one-page websites for local businesses. Each page is built to load fast on a phone and turn a visitor into a call or a WhatsApp message.</p>
     </div>
@@ -145,23 +147,23 @@
 </section>
 
 <!-- ============ WORK ============ -->
-<section class="section section-dark work" id="work">
+<section class="section work" id="work">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Work</p>
+      <p class="eyebrow"><span class="idx">02</span>Work</p>
       <h2 class="h2">Sample sites, live and ready to see.</h2>
       <p class="lead">These are sample websites Tekstry made for two real barbershops in Ruiru. Open them on your phone and try the buttons.</p>
     </div>
 
-    <div class="work-grid">
-      <article class="work-card reveal" style="--d:0ms">
+    <div class="work-strip reveal" tabindex="0" aria-label="Sample sites from Tekstry">
+      <article class="work-card">
         <a class="shot" href="https://desmith480-arch.github.io/tekstry-samples/alphakings-barbershop/" target="_blank" rel="noopener" aria-label="Open the AlphaKings Barbershop sample site">
           <div class="shot-bar" aria-hidden="true">
             <i></i><i></i><i></i>
             <span class="shot-url">desmith480-arch.github.io/tekstry-samples/alphakings-barbershop</span>
           </div>
           <div class="shot-view">
-            <img src="assets/img/work-alphakings.webp" alt="Top of the AlphaKings Barbershop and Massage sample website" width="600" height="470" loading="lazy" decoding="async">
+            <img src="assets/img/work-alphakings.webp" alt="Top of the AlphaKings Barbershop and Massage sample website" width="500" height="392" loading="lazy" decoding="async">
           </div>
         </a>
         <div class="work-body">
@@ -175,14 +177,14 @@
         </div>
       </article>
 
-      <article class="work-card reveal" style="--d:140ms">
+      <article class="work-card">
         <a class="shot" href="https://desmith480-arch.github.io/tekstry-samples/groomers-barbers/" target="_blank" rel="noopener" aria-label="Open the Groomers' Barbers and Spa sample site">
           <div class="shot-bar" aria-hidden="true">
             <i></i><i></i><i></i>
             <span class="shot-url">desmith480-arch.github.io/tekstry-samples/groomers-barbers</span>
           </div>
           <div class="shot-view">
-            <img src="assets/img/work-groomers.webp" alt="Top of the Groomers' Barbers and Spa sample website" width="600" height="470" loading="lazy" decoding="async">
+            <img src="assets/img/work-groomers.webp" alt="Top of the Groomers' Barbers and Spa sample website" width="500" height="392" loading="lazy" decoding="async">
           </div>
         </a>
         <div class="work-body">
@@ -196,15 +198,16 @@
         </div>
       </article>
     </div>
+    <p class="strip-hint" aria-hidden="true">Scroll the strip <span>&rarr;</span></p>
   </div>
 </section>
 
 <!-- ============ PRICE ============ -->
 <section class="section price" id="price">
   <div class="wrap">
-    <div class="price-grid">
-      <div class="price-copy reveal">
-        <p class="eyebrow">Launch price</p>
+    <div class="price-card reveal">
+      <div class="price-copy">
+        <p class="eyebrow"><span class="idx">03</span>Launch price</p>
         <h2 class="h2">A simple price to get your business online.</h2>
         <p class="lead">KSh 5,000, one time. This is our launch price for the first few clients. You tell us about your business, we make a sample site, and you only pay when you are happy with it.</p>
         <ul class="price-notes">
@@ -212,13 +215,13 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One clear price for one complete page.</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Questions first? Ask us on WhatsApp.</li>
         </ul>
-        <a class="btn btn-dark" href="https://wa.me/254111924243" target="_blank" rel="noopener">
+        <a class="btn btn-ghost btn-wa" href="https://wa.me/254111924243" target="_blank" rel="noopener">
           <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.16c-.24.69-1.43 1.32-1.97 1.37-.54.06-1.04.26-3.5-.73-2.96-1.2-4.82-4.25-4.97-4.45-.15-.2-1.18-1.58-1.18-3.01 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.57.79 1.96.86 2.1.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.38 1.48.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.38z"/></svg>
           Ask on WhatsApp
         </a>
       </div>
 
-      <aside class="price-card reveal" style="--d:120ms" aria-label="Launch price details">
+      <aside class="price-side" aria-label="Launch price details">
         <span class="price-tag"><i class="pulse" aria-hidden="true"></i>First few clients</span>
         <p class="price-amount"><span class="cur">KSh</span><span class="num">5,000</span></p>
         <p class="price-onetime">one time &middot; launch price</p>
@@ -228,7 +231,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WhatsApp button</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Google Maps and opening hours</li>
         </ul>
-        <a class="btn btn-gold btn-block" href="#contact">Talk to us
+        <a class="btn btn-primary btn-block" href="#contact">Talk to us
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </aside>
@@ -240,7 +243,7 @@
 <section class="section how" id="how">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow"><span class="idx">04</span>How it works</p>
       <h2 class="h2">Three short steps.</h2>
       <p class="lead">No forms to fill and no long contracts. Just a short chat about your business.</p>
     </div>
@@ -248,33 +251,39 @@
     <ol class="steps">
       <li class="step reveal" style="--d:0ms">
         <span class="step-num">01</span>
-        <h3>You tell us about your business</h3>
-        <p>Send a message on WhatsApp or an email. Tell us what you do, where you are, your opening hours, and how customers should reach you.</p>
+        <div class="step-body">
+          <h3>You tell us about your business</h3>
+          <p>Send a message on WhatsApp or an email. Tell us what you do, where you are, your opening hours, and how customers should reach you.</p>
+        </div>
       </li>
       <li class="step reveal" style="--d:120ms">
         <span class="step-num">02</span>
-        <h3>We make a sample</h3>
-        <p>We build a sample one-page website for your business and send you the link. Look at it on your phone and tell us what to change.</p>
+        <div class="step-body">
+          <h3>We make a sample</h3>
+          <p>We build a sample one-page website for your business and send you the link. Look at it on your phone and tell us what to change.</p>
+        </div>
       </li>
       <li class="step reveal" style="--d:240ms">
         <span class="step-num">03</span>
-        <h3>You pay and we make it live</h3>
-        <p>Happy with your sample? Pay KSh 5,000 and we make your website live, ready to share with your customers.</p>
+        <div class="step-body">
+          <h3>You pay and we make it live</h3>
+          <p>Happy with your sample? Pay KSh 5,000 and we make your website live, ready to share with your customers.</p>
+        </div>
       </li>
     </ol>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section section-dark contact" id="contact">
+<section class="section contact" id="contact">
   <div class="wrap">
     <div class="contact-grid">
       <div class="contact-copy reveal">
-        <p class="eyebrow">Contact</p>
+        <p class="eyebrow"><span class="idx">05</span>Contact</p>
         <h2 class="h2">Tell us about your business.</h2>
         <p class="lead">Message us on WhatsApp, call, or send an email. We reply in the evening, between 19:00 and 21:00.</p>
         <div class="contact-actions">
-          <a class="btn btn-gold" href="https://wa.me/254111924243" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://wa.me/254111924243" target="_blank" rel="noopener">
             <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.16c-.24.69-1.43 1.32-1.97 1.37-.54.06-1.04.26-3.5-.73-2.96-1.2-4.82-4.25-4.97-4.45-.15-.2-1.18-1.58-1.18-3.01 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.57.79 1.96.86 2.1.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.38 1.48.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.38z"/></svg>
             Message on WhatsApp
           </a>
