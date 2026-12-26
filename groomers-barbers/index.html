@@ -5,250 +5,285 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groomers' Barbers &amp; Spa — Membley, Ruiru</title>
 <meta name="description" content="Groomers' Barbers &amp; Spa in Membley, Ruiru. Haircuts, shaves, nails and spa. Board games and cards while you wait. Mon–Sat 8 AM–8 PM, Sun 10 AM–7:30 PM. Call or message on WhatsApp.">
-<meta name="theme-color" content="#262626">
+<meta name="theme-color" content="#0c0a07">
 <link rel="icon" href="assets/tekstry-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#262626;
-    --gold:#e3a52c;
-    --gold-deep:#b97f18;
-    --cream:#f7f2e8;
-    --text:#2f2f2f;
-    --line:rgba(38,38,38,.12);
+    --bg:#0c0a07;
+    --panel:#17130f;
+    --panel-2:#1f1a14;
+    --gold:#d4a64a;
+    --gold-deep:#a87f2e;
+    --gold-soft:rgba(212,166,74,.14);
+    --text:#f2ece0;
+    --muted:#a89f8c;
+    --line:rgba(212,166,74,.16);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;
     font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:var(--cream);
+    background:var(--bg);
     color:var(--text);
     font-size:17px;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
   img{max-width:100%;display:block}
-  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 22px}
 
   /* ---------- Hero ---------- */
   .hero{
-    background:var(--ink);
-    color:var(--cream);
-    padding:56px 0 48px;
+    position:relative;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(212,166,74,.18), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    padding:72px 0 64px;
     text-align:center;
-    border-bottom:4px solid var(--gold);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
   }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(12,10,7,.6));
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
   .hero .eyebrow{
     display:inline-block;
+    font-family:Poppins,sans-serif;
     font-size:12px;
-    letter-spacing:.18em;
+    letter-spacing:.28em;
     text-transform:uppercase;
     color:var(--gold);
-    font-weight:600;
-    margin:0 0 18px;
+    font-weight:500;
+    margin:0 0 22px;
+  }
+  .hero .rule{
+    width:48px;height:1px;background:var(--gold);margin:0 auto 24px;opacity:.7;
   }
   .hero h1{
-    font-size:36px;
-    line-height:1.12;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:42px;
+    line-height:1.08;
     letter-spacing:-.01em;
-    font-weight:700;
-    margin:0 0 10px;
+    font-weight:600;
+    margin:0 0 12px;
     color:#fff;
     text-wrap:balance;
   }
-  .hero h1 span{color:var(--gold)}
+  .hero h1 span{color:var(--gold);font-style:italic}
   .hero .tag{
     font-size:16px;
-    color:rgba(247,242,232,.82);
-    margin:0 auto 28px;
-    max-width:28em;
+    color:var(--muted);
+    margin:0 auto 34px;
+    max-width:30em;
+    font-weight:400;
   }
   .btn{
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:10px;
-    min-height:54px;
-    padding:0 26px;
-    border-radius:999px;
+    min-height:56px;
+    padding:0 30px;
+    border-radius:2px;
     font-family:inherit;
-    font-size:16px;
-    font-weight:600;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.04em;
     text-decoration:none;
-    border:2px solid transparent;
-    transition:transform .12s ease, background .12s ease;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
   }
   .btn:active{transform:scale(.98)}
-  .btn-wa{background:var(--gold);color:var(--ink);width:100%;max-width:340px}
-  .btn-wa:hover{background:#eeb43f}
-  .btn-call{background:var(--ink);color:var(--cream);width:100%;max-width:340px}
-  .btn-outline{background:transparent;color:var(--cream);border-color:rgba(247,242,232,.35);width:100%;max-width:340px}
-  .btn-wa svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
+  .btn-wa{background:var(--gold);color:var(--bg);width:100%;max-width:360px}
+  .btn-wa:hover{background:#e2b866}
+  .btn-call{background:transparent;color:var(--text);border-color:var(--line);width:100%;max-width:360px}
+  .btn-call:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-wa svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
 
   /* ---------- Sections ---------- */
-  section{padding:44px 0}
+  section{padding:56px 0}
   section + section{border-top:1px solid var(--line)}
-  h2{
-    font-size:13px;
-    letter-spacing:.16em;
+  .section-head{margin-bottom:8px}
+  h2.label{
+    font-family:Poppins,sans-serif;
+    font-size:12px;
+    letter-spacing:.26em;
     text-transform:uppercase;
-    color:var(--gold-deep);
-    font-weight:600;
-    margin:0 0 14px;
+    color:var(--gold);
+    font-weight:500;
+    margin:0 0 12px;
   }
-  .lead{font-size:19px;line-height:1.55;margin:0;color:var(--text)}
-  .lead strong{color:var(--ink)}
-  .lead + .lead{margin-top:12px}
+  h2{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:30px;
+    font-weight:600;
+    line-height:1.15;
+    margin:0 0 18px;
+    color:#fff;
+    letter-spacing:-.01em;
+  }
+  .lead{font-size:18px;line-height:1.6;margin:0;color:var(--text)}
+  .lead strong{color:var(--gold);font-weight:500}
+  .lead + .lead{margin-top:14px}
 
   /* ---------- Photo placeholder ---------- */
   .photo-placeholder{
-    margin:22px 0 0;
-    border:2px dashed rgba(38,38,38,.28);
-    border-radius:14px;
+    margin:26px 0 0;
+    border:1px solid var(--line);
+    border-radius:2px;
     background:
-      repeating-linear-gradient(45deg,rgba(38,38,38,.035) 0 10px,transparent 10px 20px),
-      #fffdf8;
-    min-height:190px;
+      repeating-linear-gradient(45deg,rgba(212,166,74,.04) 0 12px,transparent 12px 24px),
+      var(--panel);
+    min-height:200px;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
     text-align:center;
-    padding:22px;
-    color:#6b6257;
+    padding:24px;
+    color:var(--muted);
   }
-  .photo-placeholder svg{width:34px;height:34px;stroke:#b0a291;fill:none;stroke-width:1.6;margin-bottom:10px}
-  .photo-placeholder b{display:block;font-size:14px;color:#4a4237;font-weight:600}
-  .photo-placeholder small{font-size:13px;line-height:1.4}
+  .photo-placeholder svg{width:32px;height:32px;stroke:var(--gold-deep);fill:none;stroke-width:1.5;margin-bottom:12px}
+  .photo-placeholder b{display:block;font-size:14px;color:var(--text);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .photo-placeholder small{font-size:13px;line-height:1.4;color:var(--muted)}
 
   /* ---------- Cards ---------- */
-  .cards{display:grid;gap:14px;margin-top:20px}
+  .cards{display:grid;gap:16px;margin-top:24px}
   .card{
-    background:#fffdf8;
+    background:var(--panel);
     border:1px solid var(--line);
-    border-radius:14px;
-    padding:18px 18px 16px;
+    border-radius:2px;
+    padding:22px 22px 20px;
     display:flex;
-    gap:14px;
+    gap:16px;
     align-items:flex-start;
+    transition:border-color .2s ease, transform .2s ease;
   }
+  .card:hover{border-color:rgba(212,166,74,.45);transform:translateY(-2px)}
   .card .ico{
-    flex:0 0 44px;height:44px;border-radius:11px;
-    background:var(--cream);
-    border:1px solid rgba(227,165,44,.45);
+    flex:0 0 46px;height:46px;border-radius:2px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
     display:grid;place-items:center;
   }
-  .card .ico svg{width:22px;height:22px;stroke:var(--gold-deep);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{margin:0 0 3px;font-size:17px;font-weight:600;color:var(--ink)}
-  .card p{margin:0;font-size:15px;line-height:1.5;color:#5c554b}
+  .card .ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:0 0 4px;font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600;color:#fff}
+  .card p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+
   .note{
-    margin:18px 0 0;
+    margin:20px 0 0;
     font-size:13.5px;
     line-height:1.5;
-    color:#6b6257;
-    background:rgba(227,165,44,.10);
-    border-left:3px solid var(--gold);
-    border-radius:0 8px 8px 0;
-    padding:10px 14px;
+    color:var(--muted);
+    background:var(--gold-soft);
+    border-left:2px solid var(--gold);
+    border-radius:0 2px 2px 0;
+    padding:12px 16px;
   }
 
   /* ---------- Prices ---------- */
   .prices{
-    list-style:none;margin:8px 0 0;padding:0;
-    background:#fffdf8;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    list-style:none;margin:12px 0 0;padding:0;
+    background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden;
   }
   .prices li{
     display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-    padding:15px 18px;font-size:16px;
+    padding:18px 22px;font-size:16px;
   }
   .prices li + li{border-top:1px solid var(--line)}
-  .prices .name{color:var(--ink);font-weight:500}
+  .prices .name{color:var(--text);font-weight:500;letter-spacing:.02em}
   .prices .price{
-    font-weight:600;color:var(--gold-deep);white-space:nowrap;font-size:15px;
+    font-family:"Playfair Display",Georgia,serif;
+    font-weight:600;color:var(--gold);white-space:nowrap;font-size:17px;
   }
 
   /* ---------- Reviews ---------- */
   .reviews{
-    background:#fffdf8;border:1px solid var(--line);border-radius:14px;
-    padding:20px 18px;margin-top:8px;
+    background:var(--panel);border:1px solid var(--line);border-radius:2px;
+    padding:24px 22px;margin-top:12px;
   }
-  .reviews p{margin:0;font-size:15.5px;line-height:1.55;color:#5c554b}
-  .reviews p + p{margin-top:10px}
+  .reviews p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
+  .reviews p + p{margin-top:12px}
   .reviews .btn-review{
-    margin-top:16px;background:var(--ink);color:var(--cream);width:100%;
+    margin-top:20px;background:var(--gold);color:var(--bg);width:100%;
+    border-radius:2px;
   }
-  .reviews .btn-review:hover{background:#333}
+  .reviews .btn-review:hover{background:#e2b866}
 
   /* ---------- Hours & map ---------- */
-  .split{display:grid;gap:18px;margin-top:18px}
-  .panel{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .split{display:grid;gap:18px;margin-top:20px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:22px}
   .hours{list-style:none;margin:0;padding:0}
-  .hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:15.5px}
+  .hours li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:15.5px}
   .hours li + li{border-top:1px solid var(--line)}
-  .hours .day{font-weight:500;color:var(--ink)}
-  .hours .time{color:#5c554b}
+  .hours .day{font-weight:500;color:var(--text)}
+  .hours .time{color:var(--muted)}
   .map-pin{
-    display:flex;gap:14px;align-items:flex-start;
+    display:flex;gap:16px;align-items:flex-start;
     text-decoration:none;color:inherit;
-    background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px;
-    transition:border-color .12s ease;
+    background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:22px;
+    transition:border-color .2s ease;
   }
-  .map-pin:hover{border-color:rgba(227,165,44,.7)}
+  .map-pin:hover{border-color:var(--gold)}
   .map-pin .pin{
-    flex:0 0 42px;height:42px;border-radius:50% 50% 50% 8px;
+    flex:0 0 44px;height:44px;border-radius:50% 50% 50% 8px;
     transform:rotate(-45deg);
     background:var(--gold);
     display:grid;place-items:center;
     margin-top:2px;
   }
-  .map-pin .pin span{transform:rotate(45deg);width:12px;height:12px;border-radius:50%;background:var(--ink)}
-  .map-pin b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
-  .map-pin span.addr{display:block;font-size:14.5px;color:#5c554b}
-  .map-pin .open-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--gold-deep)}
-  .map-pin .hint{display:block;margin-top:10px;font-size:13px;color:#7a7063}
+  .map-pin .pin span{transform:rotate(45deg);width:12px;height:12px;border-radius:50%;background:var(--bg)}
+  .map-pin b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:18px;color:#fff;margin-bottom:3px}
+  .map-pin span.addr{display:block;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .map-pin .open-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:500;color:var(--gold);letter-spacing:.04em}
+  .map-pin .hint{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 
   /* ---------- Contact ---------- */
-  .contact{background:var(--ink);color:var(--cream);border-top:none;text-align:center}
-  .contact h2{color:var(--gold)}
-  .contact p{margin:0 0 22px;color:rgba(247,242,232,.8);font-size:16px}
-  .contact .btns{display:grid;gap:12px;justify-items:center}
-  .contact .btn-wa,.contact .btn-call{max-width:340px}
-  .contact .btn-wa{background:var(--gold);color:var(--ink)}
-  .contact .btn-call{background:var(--cream);color:var(--ink)}
-  .contact .btn-call:hover{background:#fff}
-  .contact .num{display:block;margin-top:14px;font-size:14px;color:rgba(247,242,232,.6)}
+  .contact{background:var(--panel);border-top:1px solid var(--line);text-align:center}
+  .contact h2{color:var(--gold);font-style:italic}
+  .contact p{margin:0 0 24px;color:var(--muted);font-size:16px}
+  .contact .btns{display:grid;gap:14px;justify-items:center}
+  .contact .btn-wa,.contact .btn-call{max-width:360px}
+  .contact .num{display:block;margin-top:16px;font-size:13px;color:var(--muted);letter-spacing:.04em}
 
   /* ---------- Footer ---------- */
   footer{
-    background:#1c1c1c;color:rgba(247,242,232,.7);
-    padding:34px 0 40px;text-align:center;font-size:14px;
+    background:#060504;color:var(--muted);
+    padding:40px 0 44px;text-align:center;font-size:14px;
+    border-top:1px solid var(--line);
   }
-  footer .logo{width:92px;margin:0 auto 14px;opacity:.9}
+  footer .logo{width:54px;margin:0 auto 16px;opacity:.85;filter:grayscale(.2)}
   footer p{margin:2px 0}
   footer a{color:var(--gold);text-decoration:none;font-weight:500}
   footer a:hover{text-decoration:underline}
-  footer .by{margin-top:10px;font-size:13px;color:rgba(247,242,232,.55)}
+  footer .by{margin-top:12px;font-size:13px;color:var(--muted)}
 
   /* ---------- Wider screens ---------- */
-  @media (min-width:560px){
+  @media (min-width:600px){
     body{font-size:17.5px}
-    .hero{padding:76px 0 64px}
-    .hero h1{font-size:44px}
+    .hero{padding:96px 0 80px}
+    .hero h1{font-size:56px}
     .hero .tag{font-size:17.5px}
-    section{padding:52px 0}
+    section{padding:64px 0}
     .cards{grid-template-columns:1fr 1fr}
     .split{grid-template-columns:1fr 1fr}
-    .btn-wa,.btn-call,.btn-outline,.reviews .btn-review{width:auto}
+    .btn-wa,.btn-call,.reviews .btn-review{width:auto}
     .contact .btns{grid-auto-flow:column;justify-content:center}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .btn,.map-pin{transition:none}
+    .btn,.card,.map-pin{transition:none}
   }
-  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -256,6 +291,7 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Membley · Ruiru</p>
+    <div class="rule" aria-hidden="true"></div>
     <h1>Groomers' Barbers <span>&amp; Spa</span></h1>
     <p class="tag">Haircuts, shaves, nails and spa. Board games and cards while you wait.</p>
     <a class="btn btn-wa" href="https://wa.me/254729063599" target="_blank" rel="noopener">
@@ -269,7 +305,8 @@
 
   <section>
     <div class="wrap">
-      <h2>About</h2>
+      <p class="label">About</p>
+      <h2>A barbershop and spa in Membley.</h2>
       <p class="lead">Groomers' Barbers &amp; Spa is a barbershop and spa in <strong>Membley, Ruiru</strong>. We offer hair and nail services. Board games and cards are available while you wait.</p>
       <p class="lead">We are on the 1st floor of the Brookside Sacco Building, facing the road. The building has <strong>wheelchair-accessible parking and seating</strong>.</p>
 
@@ -283,7 +320,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Services</h2>
+      <p class="label">Services</p>
+      <h2>What we offer.</h2>
       <div class="cards">
         <div class="card">
           <div class="ico" aria-hidden="true">
@@ -343,7 +381,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Prices</h2>
+      <p class="label">Prices</p>
+      <h2>Ask us.</h2>
       <ul class="prices">
         <li><span class="name">Haircut</span> <span class="price">Ask us</span></li>
         <li><span class="name">Shave</span> <span class="price">Ask us</span></li>
@@ -356,7 +395,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Reviews</h2>
+      <p class="label">Reviews</p>
+      <h2>What customers say.</h2>
       <div class="reviews">
         <p>This page does not show reviews yet. Real reviews from customers on Google will go here.</p>
         <p>Have you visited Groomers' Barbers &amp; Spa? You can leave a review on Google Maps.</p>
@@ -367,7 +407,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Find us</h2>
+      <p class="label">Find us</p>
+      <h2>Hours and location.</h2>
       <div class="split">
         <div class="panel">
           <ul class="hours">
@@ -391,7 +432,8 @@
 
   <section class="contact">
     <div class="wrap">
-      <h2>Book now</h2>
+      <p class="label">Book now</p>
+      <h2>Call or message us.</h2>
       <p>Call us, or send a message on WhatsApp.</p>
       <div class="btns">
         <a class="btn btn-call" href="tel:+254729063599">Call 0729 063599</a>
