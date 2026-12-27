@@ -250,6 +250,15 @@
   .foot-links a:hover{text-decoration:underline}
   .foot-small{font-size:.76rem;color:#bc9a95;line-height:1.6;margin-top:20px;border-top:1px solid rgba(249,236,231,.14);padding-top:18px}
 
+  /* Scroll reveal (only when JS runs and motion is allowed) */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.is-in{opacity:1;transform:none}
+  .js .cards .card:nth-child(2){transition-delay:.08s}
+  .js .cards .card:nth-child(3){transition-delay:.16s}
+  .js .cards .card:nth-child(4){transition-delay:.24s}
+  .js .cards .card:nth-child(5){transition-delay:.32s}
+  .js .cards .card:nth-child(6){transition-delay:.4s}
+
   @media (min-width:720px){
     .section{padding:84px 0}
     .hero{padding:66px 0 72px}
@@ -270,9 +279,34 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important;animation:none!important}
+    .js .reveal{opacity:1;transform:none}
   }
   :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
 </style>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+  function start(){
+    var items = document.querySelectorAll('.reveal');
+    for (var i = 0; i < items.length; i++) io.observe(items[i]);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</script>
 </head>
 <body>
 
@@ -300,7 +334,7 @@
 
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="reveal">
         <p class="eyebrow">Beauty salon &amp; spa · Ruiru town</p>
         <h1>A little glow,<br><em>just for you.</em></h1>
         <p class="lead">Braids, wigs, nails, lashes and facials, done with care in Ruiru town. Walk in, or book on WhatsApp and we will get your seat ready.</p>
@@ -320,7 +354,7 @@
         </p>
       </div>
 
-      <figure class="hero-figure">
+      <figure class="hero-figure reveal">
         <img src="https://images.pexels.com/photos/11438426/pexels-photo-11438426.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A smiling woman with braided hair and soft rose make-up" width="900" height="1350" fetchpriority="high">
       </figure>
     </div>
@@ -341,13 +375,13 @@
 
   <section class="section" id="about">
     <div class="wrap about-grid">
-      <div class="about-copy">
+      <div class="about-copy reveal">
         <p class="eyebrow">About us</p>
         <h2>Your calm corner in Ruiru.</h2>
         <p>Radiance Beauty and Spa is a beauty salon and spa in <strong>Ruiru town</strong>. We do hair, nails and skin care, from simple everyday looks to full glam for a special day.</p>
         <p>Come as you are. We take walk-ins, and you can book ahead on WhatsApp so you do not wait. Our seats are on the first floor of the National Bank Building.</p>
       </div>
-      <ul class="facts">
+      <ul class="facts reveal">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           <div><b>Ruiru town centre</b><span>National Bank Building, 1st floor</span></div>
@@ -367,46 +401,46 @@
   <section class="section services" id="services">
     <div class="wrap">
       <p class="eyebrow">Services</p>
-      <h2>What we do.</h2>
+      <h2 class="reveal">What we do.</h2>
       <p class="lead" style="max-width:52ch">The services below come from our Instagram and Facebook posts. Ask us for the price of the look you want.</p>
 
       <div class="cards">
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c2.5-1.5 4.5 1.5 7 0s4.5 1.5 7 0 3-1 4-.5"/><path d="M3 12c2.5-1.5 4.5 1.5 7 0s4.5 1.5 7 0 3-1 4-.5"/><path d="M3 18c2.5-1.5 4.5 1.5 7 0s4.5 1.5 7 0 3-1 4-.5"/></svg></div>
           <h3>Braids &amp; twists</h3>
           <p>Natural twists, Marley braids, lemonade braids and other protective styles.</p>
           <span class="price-tag">Ask for price</span>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-5 3.5-9 8-9s8 4 8 9"/><path d="M8 11c0-3 1.8-6 4-6s4 3 4 6"/><path d="M12 5V2"/></svg></div>
           <h3>Wigs &amp; weaves</h3>
           <p>Wig installation and styling by our wig stylists.</p>
           <span class="price-tag">Ask for price</span>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.5 15.5M20 20 8.5 8.5"/></svg></div>
           <h3>Hair styling</h3>
           <p>Hair services for every day, and for the days that matter.</p>
           <span class="price-tag">Ask for price</span>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6a3 3 0 0 1-3 3H5a2 2 0 0 1-2-2V3M6 3v18M15 3h4v7a2 2 0 0 1-2 2 2 2 0 0 1-2-2V3zM17 12v9"/></svg></div>
           <h3>Nails</h3>
           <p>Stiletto nails, nail art and nail care by our nail techs.</p>
           <span class="price-tag">Ask for price</span>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14c3 0 3.5-7 7-7s3.5 7 6 7 3-4 7-4"/><path d="M2 19c2 0 3-1.5 4-1.5M18 19c2 0 3-1.5 4-1.5"/></svg></div>
           <h3>Lashes &amp; brows</h3>
           <p>Lash and eyebrow services to frame your face.</p>
           <span class="price-tag">Ask for price</span>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 3 6 6.5 6 9.5a6 6 0 0 1-12 0C6 9.5 8.5 6 12 3Z"/><path d="M9 13.5a3 3 0 0 0 3 3"/></svg></div>
           <h3>Facials &amp; waxing</h3>
           <p>Facial treatments and waxing, to leave your skin feeling fresh.</p>
@@ -421,17 +455,17 @@
   <section class="section" id="gallery">
     <div class="wrap">
       <p class="eyebrow">A look inside</p>
-      <h2>Soft hair. Neat nails. Calm skin.</h2>
+      <h2 class="reveal">Soft hair. Neat nails. Calm skin.</h2>
       <div class="gallery">
-        <figure>
+        <figure class="reveal">
           <img src="https://images.pexels.com/photos/11268995/pexels-photo-11268995.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640" alt="Close-up of neat braids with wooden beads" width="900" height="1350" loading="lazy">
           <figcaption>Braids &amp; beads</figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="https://images.pexels.com/photos/9335961/pexels-photo-9335961.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640" alt="A woman receiving a calming facial massage" width="900" height="600" loading="lazy">
           <figcaption>Facial time</figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="https://images.pexels.com/photos/9775261/pexels-photo-9775261.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640" alt="Hands with a soft pink manicure" width="900" height="1350" loading="lazy">
           <figcaption>Nails done</figcaption>
         </figure>
@@ -444,14 +478,14 @@
     <div class="wrap">
       <p class="eyebrow">Reviews</p>
       <h2>Loved in Ruiru.</h2>
-      <div class="review-head">
+      <div class="review-head reveal">
         <span class="score">4.9</span>
         <div>
           <span class="stars" aria-hidden="true">★★★★★</span>
           <span class="note">from 18 Google reviews</span>
         </div>
       </div>
-      <div class="quotes">
+      <div class="quotes reveal">
         <figure class="quote">
           <blockquote>“Hello. As a first time client, I'm impressed. Was served so well and Charles did a really good job. Love it!”</blockquote>
           <figcaption>Google review · 2026</figcaption>
@@ -476,7 +510,7 @@
       <p class="eyebrow">Visit us</p>
       <h2>Find us in Ruiru town.</h2>
       <div class="visit-grid">
-        <div class="panel">
+        <div class="panel reveal">
           <h3>Opening hours</h3>
           <ul class="hours">
             <li><span class="day">Monday – Thursday</span> <span class="time">8:30 AM – 7:30 PM</span></li>
@@ -490,7 +524,7 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel reveal">
           <h3>Our address</h3>
           <address class="addr">National Bank Building, 1st Floor,<br>Ruiru town, Kenya</address>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=-1.1481106,36.9597191" target="_blank" rel="noopener">
@@ -507,7 +541,7 @@
   </section>
 
   <section class="contact">
-    <div class="wrap narrow">
+    <div class="wrap narrow reveal">
       <p class="eyebrow">Book now</p>
       <h2>Ready for some you time?</h2>
       <p>Send us a message on WhatsApp with the service you want and the day you would like to come.</p>
