@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groomers' Barbers &amp; Spa — Membley, Ruiru</title>
-<meta name="description" content="Groomers' Barbers &amp; Spa in Membley, Ruiru. Haircuts, shaves, nails and spa. Board games and cards while you wait. Mon–Sat 8 AM–8 PM, Sun 10 AM–7:30 PM. Call 0729 063599 to book.">
+<meta name="description" content="Groomers' Barbers &amp; Spa in Membley, Ruiru. Haircuts, shaves, nails and spa. Board games and cards while you wait. Mon–Sat 8 AM–8 PM, Sun 10 AM–7:30 PM. Book an appointment online or call 0729 063599.">
 <meta name="theme-color" content="#0c0a07">
 <link rel="icon" href="assets/tekstry-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,6 +108,8 @@
   .btn-call{background:transparent;color:var(--text);border-color:var(--line);width:100%;max-width:360px}
   .btn-call:hover{border-color:var(--gold);color:var(--gold)}
   .btn-wa svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
+  .hero .btn + .btn{margin-top:12px}
+  [hidden]{display:none!important}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0}
@@ -267,6 +269,64 @@
   footer a:hover{text-decoration:underline}
   footer .by{margin-top:12px;font-size:13px;color:var(--muted)}
 
+  /* ---------- Booking ---------- */
+  .book-panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:22px;margin-top:20px}
+  .field{border:0;margin:0 0 22px;padding:0;min-width:0}
+  .field legend,.field .lbl{
+    display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:500;margin:0 0 10px;padding:0;
+  }
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips.days{grid-template-columns:repeat(3,1fr)}
+  .chip{position:relative;display:block;cursor:pointer}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .chip span{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:54px;padding:6px 8px;text-align:center;
+    border:1px solid var(--line);border-radius:2px;background:var(--panel-2);
+    color:var(--text);font-size:15px;line-height:1.2;
+  }
+  .chip span small{font-size:12px;color:var(--muted)}
+  .chip input:checked + span{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+  .chip input:checked + span small{color:var(--gold)}
+  .chip input:focus-visible + span{outline:2px solid var(--gold);outline-offset:3px}
+  .chip:hover span{border-color:rgba(212,166,74,.5)}
+  .book-panel select,.book-panel input[type="text"]{
+    width:100%;min-height:54px;padding:0 14px;font-family:inherit;font-size:16px;
+    background:var(--panel-2);color:var(--text);border:1px solid var(--line);
+    border-radius:2px;color-scheme:dark;
+  }
+  .book-panel select:focus,.book-panel input[type="text"]:focus{
+    outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold);
+  }
+  .book-panel select:disabled{opacity:.55}
+  .book-panel input::placeholder{color:var(--muted)}
+  .btn-book{background:var(--gold);color:var(--bg);width:100%;border:0;cursor:pointer;font-family:inherit}
+  .btn-book:hover{background:#e2b866}
+  .book-error{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:#f0b8a8}
+  .confirm{
+    background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold);
+    border-radius:2px;padding:24px 22px;margin-top:20px;
+  }
+  .confirm .tick{
+    width:42px;height:42px;border-radius:50%;background:var(--gold-soft);
+    border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:14px;
+  }
+  .confirm .tick svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .confirm h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:600;color:#fff;margin:0 0 10px}
+  .confirm p{font-size:15.5px;line-height:1.55;color:var(--muted);margin:0 0 16px}
+  .confirm p strong{color:var(--text);font-weight:500}
+  .confirm .summary{list-style:none;margin:0 0 18px;padding:0;border:1px solid var(--line);border-radius:2px}
+  .confirm .summary li{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;font-size:15px}
+  .confirm .summary li + li{border-top:1px solid var(--line)}
+  .confirm .summary .k{color:var(--muted)}
+  .confirm .summary .v{color:var(--text);font-weight:500;text-align:right}
+  .confirm .acts{display:grid;gap:12px}
+  .linkbtn{
+    display:inline-block;margin-top:14px;background:none;border:0;padding:8px 0;
+    color:var(--gold);font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer;
+  }
+
   /* ---------- Wider screens ---------- */
   @media (min-width:600px){
     body{font-size:17.5px}
@@ -294,6 +354,7 @@
     <div class="rule" aria-hidden="true"></div>
     <h1>Groomers' Barbers <span>&amp; Spa</span></h1>
     <p class="tag">Haircuts, shaves, nails and spa. Board games and cards while you wait.</p>
+    <a class="btn btn-wa" href="#book">Book an appointment</a>
     <a class="btn btn-call" href="tel:+254729063599">
       <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
       Call 0729 063599
@@ -393,6 +454,62 @@
     </div>
   </section>
 
+  <section id="book">
+    <div class="wrap">
+      <p class="label">Appointments</p>
+      <h2>Book an appointment.</h2>
+      <p class="lead">Pick a service, a day and a time. Your booking goes to the shop as a WhatsApp message.</p>
+
+      <form class="book-panel" id="bookingForm" novalidate>
+        <fieldset class="field">
+          <legend>Service</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="service" value="Haircut"><span>Haircut</span></label>
+            <label class="chip"><input type="radio" name="service" value="Shave"><span>Shave</span></label>
+            <label class="chip"><input type="radio" name="service" value="Hair"><span>Hair</span></label>
+            <label class="chip"><input type="radio" name="service" value="Nails"><span>Nails</span></label>
+            <label class="chip"><input type="radio" name="service" value="Spa"><span>Spa</span></label>
+            <label class="chip"><input type="radio" name="service" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Day</legend>
+          <div class="chips days" id="days"></div>
+        </fieldset>
+        <div class="field">
+          <label class="lbl" for="time">Time</label>
+          <select id="time" name="time" disabled>
+            <option value="">Choose a day first</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="60" placeholder="e.g. Jane W.">
+        </div>
+        <p class="book-error" id="bookError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-book">Send booking</button>
+        <p class="note">Demo note: the shop's WhatsApp number is not set yet, so this form opens a sample message to a placeholder number. To book today, call 0729 063599.</p>
+      </form>
+
+      <div class="confirm" id="bookingConfirm" hidden>
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3 id="confirmTitle" tabindex="-1">Booking request ready</h3>
+        <p id="confirmText">WhatsApp opened with your booking message. <strong>Press send in WhatsApp</strong> to finish. If WhatsApp did not open, tap the button below. Your booking is not confirmed until the shop replies.</p>
+        <ul class="summary">
+          <li><span class="k">Service</span><span class="v" id="sumService"></span></li>
+          <li><span class="k">Day</span><span class="v" id="sumDay"></span></li>
+          <li><span class="k">Time</span><span class="v" id="sumTime"></span></li>
+          <li><span class="k">Name</span><span class="v" id="sumName"></span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn btn-book" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn btn-call" id="smsLink" href="#">Send by SMS instead</a>
+        </div>
+        <button type="button" class="linkbtn" id="bookAgain">Book another time</button>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <p class="label">Reviews</p>
@@ -434,7 +551,7 @@
     <div class="wrap">
       <p class="label">Book now</p>
       <h2>Call us to book.</h2>
-      <p>Call us to book an appointment or to ask about prices and times.</p>
+      <p>Fill in the booking form above, or call us to book an appointment or to ask about prices and times.</p>
       <div class="btns">
         <a class="btn btn-call" href="tel:+254729063599">Call 0729 063599</a>
       </div>
@@ -452,6 +569,132 @@
     <p class="by">Sample site made by Tekstry for Groomers' Barbers &amp; Spa. Not yet an official website.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var SHOP_WHATSAPP = "254700000000";
+  var SHOP_PHONE = "+254729063599";
+
+  var form = document.getElementById("bookingForm");
+  var dayBox = document.getElementById("days");
+  var timeSel = document.getElementById("time");
+  var nameInput = document.getElementById("name");
+  var errBox = document.getElementById("bookError");
+  var confirmBox = document.getElementById("bookingConfirm");
+
+  var WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmt12(m){
+    var h = Math.floor(m / 60), mm = m % 60, a = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + ":" + pad(mm) + " " + a;
+  }
+
+  /* Next 7 days as large chips. */
+  var days = [];
+  var today = new Date();
+  for (var i = 0; i < 7; i++){
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var big = i === 0 ? "Today" : (i === 1 ? "Tomorrow" : WD[d.getDay()]);
+    var small = d.getDate() + " " + MON[d.getMonth()];
+    days.push({ wd: d.getDay(), text: WD[d.getDay()] + " " + small });
+
+    var lab = document.createElement("label");
+    lab.className = "chip";
+    var inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "day"; inp.value = String(i);
+    var sp = document.createElement("span");
+    sp.appendChild(document.createTextNode(big));
+    var sm = document.createElement("small");
+    sm.textContent = small;
+    sp.appendChild(sm);
+    lab.appendChild(inp);
+    lab.appendChild(sp);
+    dayBox.appendChild(lab);
+  }
+
+  /* Time slots: 30-minute steps inside open hours. Mon-Sat 8 AM-8 PM, Sun 10 AM-7:30 PM. */
+  function fillTimes(wd){
+    var start = wd === 0 ? 10 * 60 : 8 * 60;
+    var end = wd === 0 ? 19 * 60 + 30 : 20 * 60;
+    timeSel.innerHTML = "";
+    var o0 = document.createElement("option");
+    o0.value = "";
+    o0.textContent = "Choose a time";
+    timeSel.appendChild(o0);
+    for (var m = start; m + 30 <= end; m += 30){
+      var o = document.createElement("option");
+      o.value = fmt12(m);
+      o.textContent = fmt12(m);
+      timeSel.appendChild(o);
+    }
+    timeSel.disabled = false;
+  }
+
+  dayBox.addEventListener("change", function(e){
+    if (e.target && e.target.name === "day"){
+      fillTimes(days[+e.target.value].wd);
+    }
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    errBox.hidden = true;
+
+    var serviceEl = form.querySelector('input[name="service"]:checked');
+    var dayEl = form.querySelector('input[name="day"]:checked');
+    var timeVal = timeSel.value;
+    var nameVal = nameInput.value.replace(/^\s+|\s+$/g, "");
+    var missing = [];
+    if (!serviceEl) missing.push("a service");
+    if (!dayEl) missing.push("a day");
+    if (!timeVal) missing.push("a time");
+    if (!nameVal) missing.push("your name");
+
+    if (missing.length){
+      errBox.textContent = "Please choose " + missing.join(", ") + ".";
+      errBox.hidden = false;
+      if (!serviceEl) form.querySelector('input[name="service"]').focus();
+      else if (!dayEl) form.querySelector('input[name="day"]').focus();
+      else if (!timeVal) timeSel.focus();
+      else nameInput.focus();
+      return;
+    }
+
+    var day = days[+dayEl.value];
+    var msg = "Booking request - Groomers' Barbers & Spa\n"
+      + "Service: " + serviceEl.value + "\n"
+      + "Day: " + day.text + "\n"
+      + "Time: " + timeVal + "\n"
+      + "Name: " + nameVal + "\n"
+      + "Please confirm this booking.";
+    var enc = encodeURIComponent(msg);
+    var wa = "https://wa.me/" + SHOP_WHATSAPP + "?text=" + enc;
+    var sms = "sms:" + SHOP_PHONE + "?&body=" + enc;
+
+    document.getElementById("sumService").textContent = serviceEl.value;
+    document.getElementById("sumDay").textContent = day.text;
+    document.getElementById("sumTime").textContent = timeVal;
+    document.getElementById("sumName").textContent = nameVal;
+    document.getElementById("waLink").href = wa;
+    document.getElementById("smsLink").href = sms;
+
+    form.hidden = true;
+    confirmBox.hidden = false;
+    try { window.open(wa, "_blank", "noopener"); } catch (err) {}
+    document.getElementById("confirmTitle").focus();
+    confirmBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("bookAgain").addEventListener("click", function(){
+    confirmBox.hidden = true;
+    form.hidden = false;
+    errBox.hidden = true;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
 
 </body>
 </html>
